@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Registration Form</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-container {
+      background-color: white;
+      width: 350px;
+      padding: 25px 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #0077cc;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 10px;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    input:focus {
+      border-color: #0077cc;
+      outline: none;
+      box-shadow: 0 0 5px rgba(0,119,204,0.3);
+    }
+
+    button {
+      width: 100%;
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      padding: 12px;
+      margin-top: 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+      text-align: left;
+    }
+
+    .success {
+      color: green;
+      text-align: center;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 500px) {
+      .form-container {
+        width: 85%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="form-container">
+    <h2>Registration Form</h2>
+    <form id="userForm" onsubmit="return validateForm()">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" placeholder="Enter your name">
+      <div id="nameError" class="error"></div>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Enter your email">
+      <div id="emailError" class="error"></div>
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" placeholder="Enter password">
+      <div id="passwordError" class="error"></div>
+
+      <label for="phone">Phone Number:</label>
+      <input type="text" id="phone" placeholder="Enter your number">
+      <div id="phoneError" class="error"></div>
+
+      <button type="submit">Register</button>
+      <div id="successMessage" class="success"></div>
+    </form>
+  </div>
+
+  <script>
+    function validateForm() {
+      let isValid = true;
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      const nameError = document.getElementById("nameError");
+      const emailError = document.getElementById("emailError");
+      const passwordError = document.getElementById("passwordError");
+      const phoneError = document.getElementById("phoneError");
+      const successMessage = document.getElementById("successMessage");
+      
+      nameError.textContent = "";
+      emailError.textContent = "";
+      passwordError.textContent = "";
+      phoneError.textContent = "";
+      successMessage.textContent = "";
+
+      if (name === "") {
+        nameError.textContent = "Please enter your name.";
+        isValid = false;
+      }
+
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (email === "") {
+        emailError.textContent = "Please enter your email.";
+        isValid = false;
+      } else if (!email.match(emailPattern)) {
+        emailError.textContent = "Enter a valid email address.";
+        isValid = false;
+      }
+
+      if (password === "") {
+        passwordError.textContent = "Please enter a password.";
+        isValid = false;
+      } else if (password.length < 6) {
+        passwordError.textContent = "Password must be at least 6 characters.";
+        isValid = false;
+      }
+
+      const phonePattern = /^[0-9]{10}$/;
+      if (phone === "") {
+        phoneError.textContent = "Please enter your phone number.";
+        isValid = false;
+      } else if (!phone.match(phonePattern)) {
+        phoneError.textContent = "Enter a valid 10-digit phone number.";
+        isValid = false;
+      }
+
+      if (isValid) {
+        successMessage.textContent = "✅ Form submitted successfully!";
+      }
+
+      return false; 
+    }
+  </script>
+</body>
+</html>

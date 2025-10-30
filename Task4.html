@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Motivation Page</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f0f8ff;
+      color: #333;
+      text-align: center;
+      transition: background-color 0.5s ease;
+      padding: 50px 20px;
+    }
+
+    h1 {
+      color: #004d99;
+      font-size: 2.4rem;
+    }
+
+    #quote {
+      font-size: 1.3rem;
+      margin: 30px auto;
+      max-width: 700px;
+      line-height: 1.6;
+      background-color: #ffffffcc;
+      padding: 20px;
+      border-radius: 10px;
+      border: 2px solid #004d99;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      color: white;
+      background-color: #004d99;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0066cc;
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 50px;
+      font-size: 0.9rem;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌟 Daily Motivation 🌟</h1>
+  <p id="quote">Click the button below to get inspired!</p>
+
+  <button onclick="changeQuote()">Get Motivation</button>
+
+  <footer>
+    © 2025 My Interactive Webpage | Designed by Ramya
+  </footer>
+
+  <script>
+    const quotes = [
+      "Believe in yourself and all that you are.",
+      "Dream it. Wish it. Do it.",
+      "Don’t stop until you’re proud.",
+      "Your only limit is your mind.",
+      "Every day is a fresh start."
+    ];
+
+    const colors = ["#f0f8ff", "#ffe6e6", "#e6ffe6", "#e6f7ff", "#fff5cc"];
+
+    function changeQuote() {
+      const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      document.getElementById("quote").textContent = randomQuote;
+      document.body.style.backgroundColor = randomColor;
+    }
+  </script>
+
+</body>
+</html>
